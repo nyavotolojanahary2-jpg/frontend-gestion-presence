@@ -30,7 +30,6 @@ export default function AjoutEtudiantForm() {
 
   const handleSubmit = () => {
     console.log("Étudiant soumis :", form, photo);
-    
   };
 
   const handleAnnuler = () => {
@@ -48,18 +47,18 @@ export default function AjoutEtudiantForm() {
   };
 
   return (
-    <div className="min-h-screen bg-base-200 flex justify-center items-start py-10 px-4">
-      <div className="bg-white rounded-2xl shadow-md p-10 w-full max-w-lg">
+    <div className="min-h-screen bg-base-200 flex justify-center items-start py-6 sm:py-10 px-4">
+      <div className="bg-white rounded-2xl shadow-md p-4 sm:p-8 md:p-10 w-full max-w-lg">
 
         {/* Titre */}
-        <h2 className="text-center text-2xl font-bold text-[#2bbf9d] mb-8">
+        <h2 className="text-center text-xl sm:text-2xl font-bold text-[#2bbf9d] mb-6 sm:mb-8">
           Ajouter un étudiant
         </h2>
 
         {/* Photo */}
-        <div className="flex flex-col items-center mb-8">
+        <div className="flex flex-col items-center mb-6 sm:mb-8">
           <div
-            className="w-24 h-24 rounded-full bg-[#d6e4e0] flex items-center justify-center cursor-pointer overflow-hidden mb-2 hover:opacity-80 transition"
+            className="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-[#d6e4e0] flex items-center justify-center cursor-pointer overflow-hidden mb-2 hover:opacity-80 transition"
             onClick={() => fileInputRef.current?.click()}
           >
             {photo ? (
@@ -69,10 +68,10 @@ export default function AjoutEtudiantForm() {
                 className="w-full h-full object-cover"
               />
             ) : (
-              <span className="text-4xl text-[#7a9e97] leading-none">+</span>
+              <span className="text-3xl sm:text-4xl text-[#7a9e97] leading-none">+</span>
             )}
           </div>
-          <p className="text-sm text-gray-400">Ajouter une photo 4 X 4</p>
+          <p className="text-xs sm:text-sm text-gray-400">Ajouter une photo 4 X 4</p>
           <input
             type="file"
             accept="image/*"
@@ -83,7 +82,7 @@ export default function AjoutEtudiantForm() {
         </div>
 
         {/* Champs */}
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-3 sm:gap-4">
 
           {/* Nom */}
           <div>
@@ -92,7 +91,7 @@ export default function AjoutEtudiantForm() {
               name="nom"
               value={form.nom}
               onChange={handleChange}
-              className="input input-bordered w-full"
+              className="input input-bordered w-full text-sm sm:text-base"
             />
           </div>
 
@@ -103,7 +102,7 @@ export default function AjoutEtudiantForm() {
               name="prenom"
               value={form.prenom}
               onChange={handleChange}
-              className="input input-bordered w-full"
+              className="input input-bordered w-full text-sm sm:text-base"
             />
           </div>
 
@@ -115,7 +114,7 @@ export default function AjoutEtudiantForm() {
               name="dateNaissance"
               value={form.dateNaissance}
               onChange={handleChange}
-              className="input input-bordered w-full"
+              className="input input-bordered w-full text-sm sm:text-base"
             />
           </div>
 
@@ -126,7 +125,7 @@ export default function AjoutEtudiantForm() {
               name="adresse"
               value={form.adresse}
               onChange={handleChange}
-              className="input input-bordered w-full"
+              className="input input-bordered w-full text-sm sm:text-base"
             />
           </div>
 
@@ -137,7 +136,7 @@ export default function AjoutEtudiantForm() {
               name="genre"
               value={form.genre}
               onChange={handleChange}
-              className="select select-bordered w-full"
+              className="select select-bordered w-full text-sm sm:text-base"
             >
               <option value="">-- Sélectionner --</option>
               <option value="masculin">Masculin</option>
@@ -153,7 +152,7 @@ export default function AjoutEtudiantForm() {
               name="email"
               value={form.email}
               onChange={handleChange}
-              className="input input-bordered w-full"
+              className="input input-bordered w-full text-sm sm:text-base"
             />
           </div>
 
@@ -161,14 +160,14 @@ export default function AjoutEtudiantForm() {
           <div>
             <label className="block text-sm text-gray-600 mb-1">Contact étudiant</label>
             <div className="flex items-center border border-gray-300 rounded-lg overflow-hidden focus-within:border-[#2bbf9d] transition">
-              <span className="px-3 py-3 bg-gray-50 text-gray-500 text-sm border-r border-gray-300">
+              <span className="px-2 sm:px-3 py-3 bg-gray-50 text-gray-500 text-xs sm:text-sm border-r border-gray-300 whitespace-nowrap">
                 +261
               </span>
               <input
                 name="contactEtudiant"
                 value={form.contactEtudiant}
                 onChange={handleChange}
-                className="flex-1 px-3 py-3 text-sm outline-none"
+                className="flex-1 min-w-0 px-2 sm:px-3 py-3 text-sm outline-none"
                 placeholder="XX XX XXX XX"
               />
             </div>
@@ -178,14 +177,14 @@ export default function AjoutEtudiantForm() {
           <div>
             <label className="block text-sm text-gray-600 mb-1">Contact parent</label>
             <div className="flex items-center border border-gray-300 rounded-lg overflow-hidden focus-within:border-[#2bbf9d] transition">
-              <span className="px-3 py-3 bg-gray-50 text-gray-500 text-sm border-r border-gray-300">
+              <span className="px-2 sm:px-3 py-3 bg-gray-50 text-gray-500 text-xs sm:text-sm border-r border-gray-300 whitespace-nowrap">
                 +261
               </span>
               <input
                 name="contactParent"
                 value={form.contactParent}
                 onChange={handleChange}
-                className="flex-1 px-3 py-3 text-sm outline-none"
+                className="flex-1 min-w-0 px-2 sm:px-3 py-3 text-sm outline-none"
                 placeholder="XX XX XXX XX"
               />
             </div>
@@ -194,16 +193,16 @@ export default function AjoutEtudiantForm() {
         </div>
 
         {/* Boutons */}
-        <div className="flex gap-4 mt-8">
+        <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mt-6 sm:mt-8">
           <button
             onClick={handleSubmit}
-            className="flex-1 py-3 bg-[#1e3a5f] hover:bg-[#162d4a] text-white font-semibold rounded-xl transition"
+            className="flex-1 py-3 bg-[#1e3a5f] hover:bg-[#162d4a] text-white text-sm sm:text-base font-semibold rounded-xl transition"
           >
             Enregistrer
           </button>
           <button
             onClick={handleAnnuler}
-            className="flex-1 py-3 bg-[#2bbf9d] hover:bg-[#24a88a] text-white font-semibold rounded-xl transition"
+            className="flex-1 py-3 bg-[#2bbf9d] hover:bg-[#24a88a] text-white text-sm sm:text-base font-semibold rounded-xl transition"
           >
             Annuler
           </button>

@@ -21,7 +21,6 @@ export default function NotifierEtudiant({ nomEtudiant = "lahatra rafano" }: Not
 
   const handleEnvoyer = () => {
     console.log("Notification envoyée :", form);
-    // TODO: connecter à l'API
   };
 
   const handleAnnuler = () => {
@@ -29,20 +28,20 @@ export default function NotifierEtudiant({ nomEtudiant = "lahatra rafano" }: Not
   };
 
   return (
-    <div className="min-h-screen bg-base-200 flex justify-center items-start py-10 px-4">
-      <div className="bg-white rounded-2xl shadow-md p-10 w-full max-w-lg">
+    <div className="min-h-screen bg-base-200 flex justify-center items-start py-6 sm:py-10 px-4">
+      <div className="bg-white rounded-2xl shadow-md p-4 sm:p-8 md:p-10 w-full max-w-lg">
 
         {/* Titre */}
-        <h2 className="text-center text-xl font-bold text-[#2bbf9d] mb-8">
+        <h2 className="text-center text-lg sm:text-xl font-bold text-[#2bbf9d] mb-6 sm:mb-8 truncate px-2">
           Notifier {nomEtudiant}
         </h2>
 
-        <div className="flex flex-col gap-5">
+        <div className="flex flex-col gap-4 sm:gap-5">
 
           {/* Choisir par */}
           <div>
             <label className="block text-sm text-gray-600 mb-2">Choisir par</label>
-            <div className="flex flex-col gap-2 ml-1">
+            <div className="flex flex-row gap-4 sm:gap-6 ml-1">
               <label className="flex items-center gap-2 cursor-pointer text-sm text-gray-700">
                 <input
                   type="radio"
@@ -75,7 +74,7 @@ export default function NotifierEtudiant({ nomEtudiant = "lahatra rafano" }: Not
               name="objet"
               value={form.objet}
               onChange={handleChange}
-              className="input input-bordered w-full"
+              className="input input-bordered w-full text-sm sm:text-base"
             />
           </div>
 
@@ -87,23 +86,23 @@ export default function NotifierEtudiant({ nomEtudiant = "lahatra rafano" }: Not
               value={form.message}
               onChange={handleChange}
               rows={4}
-              className="textarea textarea-bordered w-full resize-none"
+              className="textarea textarea-bordered w-full resize-none text-sm sm:text-base"
             />
           </div>
 
         </div>
 
         {/* Boutons */}
-        <div className="flex gap-4 mt-8">
+        <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mt-6 sm:mt-8">
           <button
             onClick={handleEnvoyer}
-            className="flex-1 py-3 bg-[#1e3a5f] hover:bg-[#162d4a] text-white font-semibold rounded-xl transition"
+            className="flex-1 py-3 bg-[#1e3a5f] hover:bg-[#162d4a] text-white text-sm sm:text-base font-semibold rounded-xl transition"
           >
             Envoyer
           </button>
           <button
             onClick={handleAnnuler}
-            className="flex-1 py-3 bg-[#2bbf9d] hover:bg-[#24a88a] text-white font-semibold rounded-xl transition"
+            className="flex-1 py-3 bg-[#2bbf9d] hover:bg-[#24a88a] text-white text-sm sm:text-base font-semibold rounded-xl transition"
           >
             Annuler
           </button>
